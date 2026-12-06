@@ -11,7 +11,7 @@ import (
 
 func allowedOrigins() map[string]bool {
 	configured := os.Getenv("CORS_ALLOWED_ORIGINS")
-	if configured == "" && os.Getenv("APP_ENV") != "prod" {
+	if configured == "" && os.Getenv("APP_ENV") != "prod" && os.Getenv("APP_ENV") != "production" {
 		configured = "http://localhost:3000,http://localhost:3002,http://localhost:7100,http://127.0.0.1:3000,http://127.0.0.1:3002,http://127.0.0.1:7100"
 	}
 	allowed := map[string]bool{}
