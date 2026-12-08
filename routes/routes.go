@@ -24,6 +24,12 @@ func New(jwtm *services.Manager) http.Handler {
 		Routes: []handler.Route{
 			{Prefix: "/api/v1/auth/", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
 			{Prefix: "/api/v1/users", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/onboarding", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/requisitions", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/referrals", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/referral-policy", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/job-openings", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
+			{Prefix: "/api/v1/candidates", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
 			{Prefix: "/api/v1/organizations", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
 			{Prefix: "/api/v1/customer-locations", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
 			{Prefix: "/api/v1/roles", Upstream: getenv("IDENTITY_URL", "http://localhost:8001")},
@@ -74,6 +80,8 @@ func New(jwtm *services.Manager) http.Handler {
 			{Prefix: "/api/v1/reports", Upstream: getenv("ANALYTICS_URL", "http://localhost:8005")},
 			{Prefix: "/api/v1/dashboards", Upstream: getenv("ANALYTICS_URL", "http://localhost:8005")},
 			{Prefix: "/api/v1/notifications", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
+			{Prefix: "/api/v1/announcements", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
+			{Prefix: "/api/v1/announcement-settings", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
 			{Prefix: "/api/v1/notification-providers", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
 			{Prefix: "/api/v1/notification-templates", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
 			{Prefix: "/api/v1/notification-deliveries", Upstream: getenv("NOTIFICATION_URL", "http://localhost:8006")},
@@ -94,14 +102,20 @@ func New(jwtm *services.Manager) http.Handler {
 			{Prefix: "/api/v1/technicians", Upstream: getenv("OPERATIONS_URL", "http://localhost:8012")},
 			{Prefix: "/api/v1/bug-reports", Upstream: getenv("OPERATIONS_URL", "http://localhost:8012")},
 			{Prefix: "/api/v1/user-skills", Upstream: getenv("OPERATIONS_URL", "http://localhost:8012")},
+			{Prefix: "/api/v1/request-types", Upstream: getenv("OPERATIONS_URL", "http://localhost:8012")},
+			{Prefix: "/api/v1/tickets", Upstream: getenv("OPERATIONS_URL", "http://localhost:8012")},
 		},
 		// Endpoints reachable without a token.
 		Public: map[string]bool{
-			"/api/v1/auth/login":      true,
-			"/api/v1/auth/mfa/verify": true,
-			"/api/v1/auth/refresh":    true,
+			"/api/v1/auth/login":            true,
+			"/api/v1/auth/mfa/verify":       true,
+			"/api/v1/auth/refresh":          true,
+			"/api/v1/auth/forgot-password":  true,
+			"/api/v1/auth/reset-password":   true,
+			"/api/v1/auth/signin-config":    true,
+			"/api/v1/candidates/register":   true,
 		},
-		PublicPrefixes: []string{"/api/v1/notification-actions/"},
+		PublicPrefixes: []string{"/api/v1/notification-actions/", "/api/v1/auth/sso/"},
 	}
 
 	mux := http.NewServeMux()
