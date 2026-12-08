@@ -59,6 +59,7 @@ func New(jwtm *services.Manager) http.Handler {
 			{Prefix: "/api/v1/opportunity-documents", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
 			{Prefix: "/api/v1/opportunity-items", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
 			{Prefix: "/api/v1/opportunity-approvals", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
+		{Prefix: "/api/v1/discount-requests", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
 			{Prefix: "/api/v1/quotations", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
 			{Prefix: "/api/v1/quotation-templates", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
 			{Prefix: "/api/v1/stages", Upstream: getenv("PROJECT_URL", "http://localhost:8002")},
